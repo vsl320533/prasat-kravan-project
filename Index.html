@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prasat Kravan: Sacred Brick Sanctuary (Part 1–2)</title>
+
+  <!-- Facebook / Open Graph Meta Tags (សម្រាប់បង្ហាញស្អាតពេល Share Link លើ Facebook) -->
+  <meta property="og:title" content="Prasat Kravan: Sacred Brick Sanctuary (Part 1–2)" />
+  <meta property="og:description" content="កំណត់ត្រាប្រាសាទក្រវ៉ាន់ (ភាគទី១ និងទី២) — ទិដ្ឋភាពប្រាង្គឥដ្ឋទាំង៥ និងចម្លាក់ឥដ្ឋដ៏កម្រនៅតំបន់អង្គរ។" />
+  <meta property="og:type" content="website" />
+  <!-- បងអាចបន្ថែម Link រូបភាព Poster ផ្ទាល់នៅទីនេះពេល Upload ឡើង GitHub -->
+  <!-- <meta property="og:image" content="https://vsl320533.github.io/your-repo/poster.jpg" /> -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,6 +24,7 @@
       --brick-soft: rgba(192, 90, 62, 0.16);
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
+      --fb-blue: #1877f2;
       --text-main: #f4efe9;
       --text-muted: #b7aca2;
       --border: rgba(212, 175, 55, 0.22);
@@ -82,6 +91,13 @@
       border-radius: 999px;
     }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .overview-toggle {
       background: var(--brick-soft);
       color: var(--text-main);
@@ -91,6 +107,26 @@
       font-family: inherit;
       font-size: 14px;
       cursor: pointer;
+    }
+
+    .fb-page-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 119, 242, 0.16);
+      color: #8ab9ff;
+      border: 1px solid rgba(24, 119, 242, 0.45);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .fb-page-link:hover {
+      background: var(--fb-blue);
+      color: #fff;
     }
 
     .overview-panel {
@@ -229,20 +265,22 @@
 
     .card-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
       flex: 1;
-      min-width: 130px;
-      padding: 10px 14px;
+      min-width: 100px;
+      padding: 10px 12px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
+      text-align: center;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -254,6 +292,17 @@
       background: transparent;
       color: var(--gold);
       border-color: var(--border);
+    }
+
+    .btn-fb {
+      background: rgba(24, 119, 242, 0.16);
+      color: #8ab9ff;
+      border-color: rgba(24, 119, 242, 0.4);
+    }
+
+    .btn-fb:hover {
+      background: var(--fb-blue);
+      color: #fff;
     }
 
     .modal {
@@ -365,9 +414,15 @@
         <span class="pill">2 Local MP4 Videos</span>
         <span class="pill">EN Title / KH Description</span>
       </div>
-      <button class="overview-toggle" id="toggleOverview" type="button">
-        មើលសេចក្តីសង្ខេបគម្រោង (Khmer Overview)
-      </button>
+      <div class="header-actions">
+        <button class="overview-toggle" id="toggleOverview" type="button">
+          មើលសេចក្តីសង្ខេបគម្រោង (Khmer Overview)
+        </button>
+        <!-- កែ href ខាងក្រោមទៅជា Link Facebook Page ពិតប្រាកដរបស់បង -->
+        <a class="fb-page-link" href="https://www.facebook.com/Ruins--Around-Angkor" target="_blank" rel="noopener noreferrer">
+          f · Follow Ruins Around Angkor
+        </a>
+      </div>
       <div class="overview-panel" id="overviewPanel">
         <strong>កំណត់ត្រាប្រាសាទក្រវ៉ាន់ (ភាគទី១ និងទី២)</strong> — គម្រោងប្រមូលផ្តុំវីដេអូទាំងពីរសម្រាប់ទុកមើលជាបន្តបន្ទាប់ ដោយចាប់ផ្តើមពីរូបរាងប្រាង្គឥដ្ឋខាងក្រៅរហូតដល់លម្អិតចម្លាក់ខាងក្នុង សម្រាប់ចែករំលែកបន្តលើ <strong>Ruins--Around-Angkor</strong>។
       </div>
@@ -406,7 +461,7 @@
   <script>
     const videos = [
       {
-        id: "part1",
+        id: "part-1", // កែឲ្យត្រូវនឹង data-filter="part-1"
         partLabel: "VIDEO 01 · EXTERIOR",
         title: "Prasat Kravan — Five Brick Towers at Dawn",
         file: "kravan-part-1.mp4",
@@ -415,7 +470,7 @@
         accent: "#c05a3e"
       },
       {
-        id: "part2",
+        id: "part-2", // កែឲ្យត្រូវនឹង data-filter="part-2"
         partLabel: "VIDEO 02 · INTERIOR",
         title: "Prasat Kravan — Inside the Vishnu Reliefs",
         file: "kravan-part-2.mp4",
@@ -471,8 +526,9 @@
               <p>${item.khBody}</p>
             </div>
             <div class="card-actions">
-              <button class="btn btn-primary" type="button" data-open="${item.id}">Watch Video</button>
-              <button class="btn btn-secondary" type="button" data-copy="${item.id}">Copy KH Desc</button>
+              <button class="btn btn-primary" type="button" data-open="${item.id}">Watch</button>
+              <button class="btn btn-secondary" type="button" data-copy="${item.id}">Copy KH</button>
+              <button class="btn btn-fb" type="button" data-share="${item.id}">Share FB</button>
             </div>
           </div>
         </article>
@@ -504,6 +560,17 @@
       modalVideo.load();
     }
 
+    function shareToFacebook(item) {
+      const shareUrl = window.location.href;
+      if (shareUrl.startsWith("file://") || shareUrl.startsWith("content://")) {
+        showToast("សូម Upload ឡើង GitHub Pages ជាមុន ទើបអាច Share លើ Facebook បាន");
+        return;
+      }
+      const quote = `${item.title}\n${item.khHeading}`;
+      const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(quote)}`;
+      window.open(fbUrl, "_blank", "noopener,noreferrer");
+    }
+
     modalVideo.addEventListener("error", () => {
       fallbackMsg.classList.add("show");
     });
@@ -528,6 +595,7 @@
     grid.addEventListener("click", (e) => {
       const openId = e.target.closest("[data-open]")?.dataset.open;
       const copyId = e.target.closest("[data-copy]")?.dataset.copy;
+      const shareId = e.target.closest("[data-share]")?.dataset.share;
 
       if (openId) openVideo(openId);
       if (copyId) {
@@ -538,6 +606,10 @@
         }).catch(() => {
           showToast("មិនអាចចម្លងដោយស្វ័យប្រវត្តិ សូមចម្លងពី Card");
         });
+      }
+      if (shareId) {
+        const item = videos.find(v => v.id === shareId);
+        shareToFacebook(item);
       }
     });
 
